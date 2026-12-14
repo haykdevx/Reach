@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reach</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/mark.svg" alt="" width="28" height="28"><span>Reach</span></div>
+  <nav class="top-actions" id="top-actions" hidden>
+    <button type="button" class="btn quiet" id="btn-add-pc">Add a PC</button>
+    <button type="button" class="btn quiet" id="btn-add-app">Connect an AI app</button>
+  </nav>
+</header>
+
+<main id="signin" class="signin" hidden>
+  <h1>Sign in to your hub</h1>
+  <p>Paste the link <code>reach up</code> printed, or just the owner token from it.</p>
+  <form id="signin-form">
+    <input id="signin-token" type="password" autocomplete="off" placeholder="rch_owner_…" aria-label="Owner token">
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+  <p class="error" id="signin-error" role="alert"></p>
+</main>
+
+<main id="app" class="layout" hidden>
+  <section class="waiting" aria-labelledby="waiting-title">
+    <h2 id="waiting-title">Waiting for you</h2>
+    <div id="waiting-list" aria-live="polite"></div>
+    <p class="calm" id="waiting-empty">Nothing is waiting. When an AI asks to change something, it shows up here.</p>
+  </section>
+
+  <section class="pcs" aria-labelledby="pcs-title">
+    <h2 id="pcs-title">Your PCs</h2>
+    <div id="pc-list"></div>
+  </section>
+
+  <section class="record" aria-labelledby="record-title">
+    <div class="record-head">
+      <h2 id="record-title">The record</h2>
+      <label class="filter">PC
+        <select id="record-filter"><option value="">All</option></select>
+      </label>
+    </div>
+    <ol id="record-list" class="timeline"></ol>
+    <button type="button" class="btn quiet" id="record-more" hidden>Show older</button>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-body">
+    <h2 id="dlg-title"></h2>
+    <div id="dlg-content"></div>
+    <div class="dlg-actions"><button class="btn quiet" value="close">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

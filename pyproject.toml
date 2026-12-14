@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reach-ai"
+version = "0.1.0"
+description = "Let any AI work across all your computers: it asks first, records everything, and every change can be undone."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9"]
+keywords = ["ai", "agent", "mcp", "remote", "automation", "undo", "audit", "claude"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/haykdevx/Reach"
+Issues = "https://github.com/haykdevx/Reach/issues"
+Changelog = "https://github.com/haykdevx/Reach/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+reach = "reach.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reach"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S603", "S607", "S310", "S104", "UP035", "B904", "SIM105", "SIM117"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S103", "S108"]
